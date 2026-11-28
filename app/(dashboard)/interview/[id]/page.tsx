@@ -1099,10 +1099,12 @@ export default function InterviewChatPage() {
         animate="show"
         className={`container mx-auto p-3 md:p-8 min-h-[calc(100vh-4rem)] ${showCodeEditor ? 'h-auto pb-12' : 'md:h-[calc(100vh-6rem)]'} flex flex-col ${isCodingRound || showCodeEditor ? 'max-w-[95%]' : 'max-w-[1400px]'}`}
       >
-        <motion.div variants={itemVariants} className="mb-4 flex items-center justify-between flex-wrap gap-3">
+        <motion.div variants={itemVariants} className="mb-3 sm:mb-4 flex items-center justify-between flex-wrap gap-2 sm:gap-3">
           <div>
-            <h1 className="text-2xl font-bold flex flex-wrap items-center gap-3">
-              Mock Interview Session {isCodingRound && <span className="text-primary text-lg font-normal ml-2">(Coding Round)</span>}
+            <h1 className="text-lg sm:text-2xl font-bold flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="hidden sm:inline">Mock Interview Session</span>
+              <span className="sm:hidden">Interview</span>
+              {isCodingRound && <span className="text-primary text-sm sm:text-lg font-normal ml-1 sm:ml-2">(Coding)</span>}
               {company && (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
                   <Building2 className="w-3.5 h-3.5" /> Target: {company}
@@ -1135,7 +1137,7 @@ export default function InterviewChatPage() {
         </motion.div>
 
         {/* Dedicated Round Live Progress Tracker */}
-        <motion.div variants={itemVariants} className="mb-4 bg-card/60 backdrop-blur-md border border-border/80 p-3 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <motion.div variants={itemVariants} className="mb-3 sm:mb-4 bg-card/60 backdrop-blur-md border border-border/80 p-2 sm:p-3 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-3">
             <div className="px-3 py-1 rounded-xl text-xs font-bold bg-primary/10 text-primary border border-primary/20 flex items-center gap-1.5 shrink-0">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -1259,10 +1261,10 @@ export default function InterviewChatPage() {
         <motion.div variants={itemVariants} className={`flex-1 flex gap-6 ${showCodeEditor ? 'flex-col lg:grid lg:grid-cols-12 items-start' : 'flex-col md:flex-row'} overflow-hidden`}>
           
           {/* Dashcam Sidebar */}
-          <motion.div variants={itemVariants} className="w-full md:w-64 shrink-0 flex flex-col gap-4">
+          <motion.div variants={itemVariants} className="w-full md:w-64 shrink-0 flex flex-row md:flex-col gap-3 md:gap-4 overflow-x-auto md:overflow-x-visible">
             <motion.div 
               animate={{ boxShadow: isRecording ? "0 0 15px rgba(239, 68, 68, 0.5)" : "0 4px 6px rgba(0, 0, 0, 0.1)" }}
-              className="rounded-2xl overflow-hidden bg-slate-900 aspect-video relative border-2 border-primary/20 shadow-md transition-colors"
+              className="rounded-2xl overflow-hidden bg-slate-900 aspect-video relative border-2 border-primary/20 shadow-md transition-colors w-40 sm:w-48 md:w-full shrink-0"
             >
               {modelsLoaded ? (
                 <Webcam 
@@ -1302,7 +1304,7 @@ export default function InterviewChatPage() {
             </motion.div>
 
           {/* Candidate ID & Anti-Impersonation Proctoring Card */}
-          <div className="bg-card border rounded-2xl p-3.5 shadow-sm space-y-2.5">
+          <div className="bg-card border rounded-2xl p-2.5 sm:p-3.5 shadow-sm space-y-2 sm:space-y-2.5 shrink-0 w-56 sm:w-64 md:w-full">
             <div className="flex items-center justify-between pb-2 border-b">
               <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                 <UserCheck className="w-4 h-4 text-primary" /> Identity Proctoring
@@ -1362,7 +1364,7 @@ export default function InterviewChatPage() {
               </Button>
             </div>
           </div>
-          <div className="bg-card border rounded-xl p-4 shadow-sm text-center">
+          <div className="bg-card border rounded-xl p-3 sm:p-4 shadow-sm text-center shrink-0 w-56 sm:w-64 md:w-full">
             <h3 className="font-semibold text-sm mb-2 text-foreground">Voice & Expression AI</h3>
             <p className="text-xs text-muted-foreground mb-4">We analyze your facial expressions and tone to provide confidence feedback.</p>
             
@@ -1473,7 +1475,7 @@ export default function InterviewChatPage() {
         }`}>
           
           {/* AI Avatar Header */}
-          <div className="flex flex-wrap items-center justify-between p-4 md:p-6 border-b bg-muted/30 gap-4">
+          <div className="flex flex-wrap items-center justify-between p-3 sm:p-4 md:p-6 border-b bg-muted/30 gap-2 sm:gap-4">
             <div className="flex items-center space-x-4">
               <div className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center shrink-0">
                 <AIAvatar isSpeaking={isSpeaking} />
@@ -1486,31 +1488,31 @@ export default function InterviewChatPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
               <AudioVisualizer isRecording={isRecording} stream={activeMicStream} />
               
               {/* Font Size Controls */}
-              <div className="flex items-center bg-muted/80 rounded-xl p-1 border border-border">
+              <div className="flex items-center bg-muted/80 rounded-xl p-0.5 sm:p-1 border border-border">
                 <button
                   type="button"
                   onClick={() => setFontSize(fontSize === "lg" ? "md" : "sm")}
                   disabled={fontSize === "sm"}
-                  className="p-1.5 rounded-lg hover:bg-background text-muted-foreground disabled:opacity-30 cursor-pointer"
+                  className="p-1 sm:p-1.5 rounded-lg hover:bg-background text-muted-foreground disabled:opacity-30 cursor-pointer"
                   title="Decrease Text Size"
                 >
-                  <ZoomOut className="w-3.5 h-3.5" />
+                  <ZoomOut className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </button>
-                <span className="text-[10px] font-mono px-1.5 font-bold uppercase text-foreground">
+                <span className="text-[9px] sm:text-[10px] font-mono px-1 sm:px-1.5 font-bold uppercase text-foreground">
                   {fontSize}
                 </span>
                 <button
                   type="button"
                   onClick={() => setFontSize(fontSize === "sm" ? "md" : "lg")}
                   disabled={fontSize === "lg"}
-                  className="p-1.5 rounded-lg hover:bg-background text-muted-foreground disabled:opacity-30 cursor-pointer"
+                  className="p-1 sm:p-1.5 rounded-lg hover:bg-background text-muted-foreground disabled:opacity-30 cursor-pointer"
                   title="Increase Text Size"
                 >
-                  <ZoomIn className="w-3.5 h-3.5" />
+                  <ZoomIn className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </button>
               </div>
 
@@ -1519,10 +1521,10 @@ export default function InterviewChatPage() {
                 onClick={() => setIsVoiceSettingsOpen(true)}
                 variant="outline"
                 size="sm"
-                className="h-8 px-2.5 rounded-xl border-cyan-500/30 text-xs font-semibold hover:bg-cyan-500/10 text-cyan-400 cursor-pointer flex items-center gap-1.5"
+                className="h-7 sm:h-8 px-1.5 sm:px-2.5 rounded-xl border-cyan-500/30 text-xs font-semibold hover:bg-cyan-500/10 text-cyan-400 cursor-pointer flex items-center gap-1 sm:gap-1.5"
                 title="Configure AI Voice Persona & Speed"
               >
-                <Settings2 className="w-3.5 h-3.5 text-cyan-400" />
+                <Settings2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-400" />
                 <span className="hidden sm:inline">Voice Settings</span>
               </Button>
 
@@ -1531,10 +1533,10 @@ export default function InterviewChatPage() {
                 onClick={toggleMute}
                 variant="outline"
                 size="sm"
-                className="h-8 w-8 p-0 rounded-full border-muted-foreground/30 hover:bg-muted"
+                className="h-7 w-7 sm:h-8 sm:w-8 p-0 rounded-full border-muted-foreground/30 hover:bg-muted"
                 title={isMuted ? "Unmute AI Voice" : "Mute AI Voice"}
               >
-                {isMuted ? <VolumeX className="w-4 h-4 text-red-400" /> : <Volume2 className="w-4 h-4 text-cyan-400" />}
+                {isMuted ? <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-400" /> : <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400" />}
               </Button>
 
               {/* Expand/Maximize Conversation Board Toggle */}
@@ -1542,16 +1544,16 @@ export default function InterviewChatPage() {
                 onClick={() => setIsExpandedChat(!isExpandedChat)}
                 variant="outline"
                 size="sm"
-                className="h-8 px-2.5 rounded-xl border-primary/30 text-xs font-semibold hover:bg-primary/10 text-primary cursor-pointer flex items-center gap-1"
+                className="h-7 sm:h-8 px-1.5 sm:px-2.5 rounded-xl border-primary/30 text-xs font-semibold hover:bg-primary/10 text-primary cursor-pointer flex items-center gap-1"
                 title={isExpandedChat ? "Exit Full Screen" : "Expand Conversation Board"}
               >
                 {isExpandedChat ? (
                   <>
-                    <Minimize2 className="w-3.5 h-3.5" /> Exit Full View
+                    <Minimize2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> <span className="hidden xs:inline">Exit Full View</span><span className="xs:hidden">Exit</span>
                   </>
                 ) : (
                   <>
-                    <Maximize2 className="w-3.5 h-3.5" /> Expand Board
+                    <Maximize2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> <span className="hidden sm:inline">Expand Board</span>
                   </>
                 )}
               </Button>
@@ -1697,7 +1699,7 @@ export default function InterviewChatPage() {
             )}
           </div>
 
-          <div className="p-4 border-t bg-background/50 backdrop-blur space-y-3">
+          <div className="p-3 sm:p-4 border-t bg-background/50 backdrop-blur space-y-2 sm:space-y-3">
             {isSpeaking && (
               <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-600 dark:text-cyan-400 flex items-center justify-between animate-in fade-in">
                 <div className="flex items-center gap-2">
@@ -1808,7 +1810,7 @@ export default function InterviewChatPage() {
             ) : (
               <form 
                 onSubmit={handleSubmit} 
-                className="space-y-2 bg-card/80 p-3 md:p-4 rounded-2xl border border-primary/20 shadow-md relative"
+                className="space-y-2 bg-card/80 p-2.5 sm:p-3 md:p-4 rounded-2xl border border-primary/20 shadow-md relative"
               >
                 <div className="flex items-center justify-between text-xs text-muted-foreground pb-1">
                   <span className="font-semibold text-foreground flex items-center gap-1.5">
@@ -1858,10 +1860,10 @@ export default function InterviewChatPage() {
                         ? "Select an option above or type your detailed response..." 
                         : "Type your answer here... (Press Enter to submit, Shift+Enter for new line)"
                     }
-                    className={`w-full p-3.5 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary text-foreground placeholder:text-muted-foreground/70 resize-y transition-all ${
+                    className={`w-full p-2.5 sm:p-3.5 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary text-foreground placeholder:text-muted-foreground/70 resize-y transition-all ${
                       fontSize === "sm" ? "text-xs md:text-sm" : fontSize === "lg" ? "text-base md:text-lg" : "text-sm md:text-base"
                     } ${
-                      isExpandedAnswerBoard ? "h-64" : "h-28 md:h-32"
+                      isExpandedAnswerBoard ? "h-48 sm:h-64" : "h-20 sm:h-28 md:h-32"
                     }`}
                     disabled={loading || completed}
                   />

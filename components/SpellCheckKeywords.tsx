@@ -202,7 +202,7 @@ export function SpellCheckKeywords({
     onUpdateAnswer(updated);
   };
 
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false); // Always start expanded on all screen sizes
 
   return (
     <div className="space-y-2 mb-3">
@@ -248,8 +248,8 @@ export function SpellCheckKeywords({
             <Sparkles className="w-3.5 h-3.5 text-primary" /> Recommended Key Terms for {roleName || "this role"}
           </span>
           <div className="flex items-center gap-2 text-muted-foreground">
-            <span className="text-[11px] font-normal hidden sm:inline">
-              {isCollapsed ? "Show suggestions" : "Click term to insert into answer"}
+            <span className="text-[11px] font-normal">
+              {isCollapsed ? "Show" : "Tap to insert"}
             </span>
             <button 
               type="button" 
